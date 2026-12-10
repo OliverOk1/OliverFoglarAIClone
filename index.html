@@ -90,7 +90,7 @@
   <div class="shell">
     <header>
       <div class="brand">OLIVER FOGLAR</div>
-      <div class="status"><span class="dot"></span> Early prototype</div>
+      <div class="status"><span class="dot"></span> AI prototype</div>
     </header>
 
     <main>
@@ -109,7 +109,7 @@
           </div>
         </div>
         <div class="messages" id="messages" aria-live="polite">
-          <div class="message assistant">Hi! I'm an early AI representation of Oliver. The website interface is working, but I'm not connected to an AI model yet. That will be the next step.</div>
+          <div class="message assistant">Hi! I'm an AI representation of Oliver. Ask me about his background and interests. I'll distinguish confirmed facts from interpretations and tell you when I don't know something.</div>
         </div>
         <div class="composer">
           <form id="chat-form">
@@ -130,33 +130,43 @@
   </div>
 
   <script>
+    const API_URL = "https://YOUR-WORKER-NAME.YOUR-SUBDOMAIN.workers.dev/api/chat";
     const form = document.getElementById('chat-form');
     const input = document.getElementById('question');
     const messages = document.getElementById('messages');
-
+    const history = [];
     function addMessage(text, kind) {
       const item = document.createElement('div');
       item.className = 'message ' + kind;
       item.textContent = text;
       messages.appendChild(item);
       messages.scrollTop = messages.scrollHeight;
+      return item;
     }
-
-    form.addEventListener('submit', (event) => {
-      event.preventDefault();
-      const question = input.value.trim();
+    async function sendMessage(text) {
+      const question = text.trim();
       if (!question) return;
       addMessage(question, 'user');
-      input.value = '';
-      addMessage("Thanks for trying the prototype. The chat interface is in place; the AI connection is the next development step, so I can't answer questions yet.", 'assistant');
-    });
-
-    document.querySelectorAll('.suggestion').forEach((button) => {
-      button.addEventListener('click', () => {
-        input.value = button.textContent;
-        input.focus();
-      });
-    });
+      history.push({ role: 'user', content: question });
+      input.value = ''; input.disabled = true;
+      const sendButton = form.querySelector('button[type=submit]');
+      sendButton.disabled = true;
+      const pending = addMessage('Thinking…', 'assistant');
+      try {
+        const response = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: history.slice(-12) }) });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || 'The AI service could not respond.');
+        pending.textContent = data.answer;
+        history.push({ role: 'assistant', content: data.answer });
+      } catch (error) {
+        pending.textContent = error.message.includes('YOUR-WORKER-NAME') ? 'The Cloudflare Worker URL still needs to be added.' : (error.message || 'Something went wrong. Please try again.');
+        history.pop();
+      } finally {
+        input.disabled = false; sendButton.disabled = false; input.focus(); messages.scrollTop = messages.scrollHeight;
+      }
+    }
+    form.addEventListener('submit', (event) => { event.preventDefault(); sendMessage(input.value); });
+    document.querySelectorAll('.suggestion').forEach((button) => { button.addEventListener('click', () => sendMessage(button.textContent)); });
   </script>
 </body>
 </html>
