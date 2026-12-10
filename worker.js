@@ -1,5 +1,5 @@
 const ALLOWED_ORIGIN = "https://oliverok1.github.io";
-const MODEL = "gpt-6.2-astra";
+const MODEL = "gpt-5.4-mini";
 
 const INSTRUCTIONS = `
 You are Oliver Foglar AI, a transparent AI representation of Oliver. You are not Oliver and must never imply that you are the human Oliver.
