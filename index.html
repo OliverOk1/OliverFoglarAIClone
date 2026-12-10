@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f5">
+  <meta name="description" content="Meet Oliver Foglar AI — a transparent AI representation of Oliver.">
+  <title>Oliver Foglar AI</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f7f7f5;
+      --surface: rgba(255,255,255,.82);
+      --ink: #171717;
+      --muted: #777873;
+      --line: #e8e8e3;
+      --accent: #20211f;
+      --soft: #efefeb;
+      --shadow: 0 24px 80px rgba(20,20,16,.07);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; background: var(--bg); color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .shell { min-height: 100vh; display: flex; flex-direction: column; }
+    header {
+      width: min(1120px, calc(100% - 48px)); margin: 0 auto; height: 82px;
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { font-size: 14px; font-weight: 650; letter-spacing: -.025em; }
+    .status { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 12px; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: #b6b6ae; }
+    main {
+      width: min(760px, calc(100% - 36px)); margin: 0 auto; flex: 1;
+      display: flex; flex-direction: column; justify-content: center; padding: 68px 0 54px;
+    }
+    .intro { text-align: center; margin-bottom: 34px; }
+    .eyebrow { color: var(--muted); text-transform: uppercase; letter-spacing: .16em; font-size: 10px; font-weight: 650; }
+    h1 { font-size: clamp(38px, 7vw, 62px); letter-spacing: -.065em; line-height: 1.02; margin: 17px 0 14px; font-weight: 620; }
+    .subtitle { color: var(--muted); font-size: 15px; line-height: 1.6; max-width: 440px; margin: 0 auto; }
+    .chat {
+      background: var(--surface); border: 1px solid rgba(226,226,220,.9); border-radius: 24px;
+      box-shadow: var(--shadow); overflow: hidden; backdrop-filter: blur(18px);
+    }
+    .chat-top { padding: 17px 20px; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 11px; }
+    .avatar { width: 34px; height: 34px; border-radius: 50%; background: #20211f; color: white; display: grid; place-items: center; font-size: 12px; font-weight: 600; }
+    .chat-name { font-size: 13px; font-weight: 650; }
+    .chat-caption { color: var(--muted); font-size: 11px; margin-top: 3px; }
+    .messages { min-height: 205px; max-height: 390px; overflow-y: auto; padding: 24px 20px; display: flex; flex-direction: column; gap: 15px; }
+    .message { max-width: 82%; padding: 13px 15px; border-radius: 17px; font-size: 13px; line-height: 1.6; white-space: pre-wrap; }
+    .assistant { align-self: flex-start; background: var(--soft); border-bottom-left-radius: 5px; }
+    .user { align-self: flex-end; background: #20211f; color: white; border-bottom-right-radius: 5px; }
+    .composer { padding: 14px; border-top: 1px solid var(--line); }
+    form { display: flex; gap: 10px; align-items: center; }
+    input {
+      flex: 1; min-width: 0; border: 0; outline: 0; background: #f3f3f0; border-radius: 14px;
+      padding: 15px 16px; font: inherit; font-size: 13px; color: var(--ink);
+    }
+    input::placeholder { color: #999a93; }
+    button {
+      width: 46px; height: 46px; flex: 0 0 46px; border: 0; border-radius: 14px;
+      background: var(--accent); color: white; cursor: pointer; font-size: 19px;
+      transition: transform .15s ease, opacity .15s ease;
+    }
+    button:hover { transform: translateY(-1px); }
+    button:focus-visible, input:focus-visible { outline: 2px solid #8a8b82; outline-offset: 3px; }
+    .suggestions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 19px; }
+    .suggestion {
+      width: auto; height: auto; flex: initial; background: transparent; color: #666760;
+      border: 1px solid var(--line); border-radius: 999px; padding: 9px 13px; font-size: 11px;
+    }
+    .suggestion:hover { background: white; transform: none; }
+    .notice { text-align: center; color: #92938c; font-size: 10px; line-height: 1.6; margin: 19px auto 0; max-width: 520px; }
+    footer { padding: 22px 24px 28px; text-align: center; color: #999a93; font-size: 10px; }
+    @media (max-width: 540px) {
+      header { height: 68px; width: calc(100% - 36px); }
+      main { padding: 54px 0 36px; }
+      .intro { margin-bottom: 26px; }
+      .messages { min-height: 190px; padding: 19px 15px; }
+      .message { max-width: 91%; }
+      .chat { border-radius: 20px; }
+      .suggestions { gap: 7px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div class="brand">OLIVER FOGLAR</div>
+      <div class="status"><span class="dot"></span> Early prototype</div>
+    </header>
+
+    <main>
+      <section class="intro">
+        <div class="eyebrow">A personal AI experiment</div>
+        <h1>Meet Oliver,<br>in a new way.</h1>
+        <p class="subtitle">An AI representation built around Oliver's background, interests and perspective. Ask a question to explore the prototype.</p>
+      </section>
+
+      <section class="chat" aria-label="Oliver Foglar AI chat">
+        <div class="chat-top">
+          <div class="avatar" aria-hidden="true">OF</div>
+          <div>
+            <div class="chat-name">Oliver Foglar AI</div>
+            <div class="chat-caption">Transparent AI representation · Prototype</div>
+          </div>
+        </div>
+        <div class="messages" id="messages" aria-live="polite">
+          <div class="message assistant">Hi! I'm an early AI representation of Oliver. The website interface is working, but I'm not connected to an AI model yet. That will be the next step.</div>
+        </div>
+        <div class="composer">
+          <form id="chat-form">
+            <input id="question" type="text" placeholder="Ask me something…" autocomplete="off" aria-label="Your message">
+            <button type="submit" aria-label="Send message">↑</button>
+          </form>
+        </div>
+      </section>
+
+      <div class="suggestions" aria-label="Example questions">
+        <button class="suggestion" type="button">Tell me about yourself</button>
+        <button class="suggestion" type="button">What are your interests?</button>
+        <button class="suggestion" type="button">What are you working on?</button>
+      </div>
+      <p class="notice">This is an experimental AI project, not Oliver himself. Responses will be generated by AI and should not be treated as direct statements from Oliver.</p>
+    </main>
+    <footer>Built as an independent personal project · Oliver Foglar AI</footer>
+  </div>
+
+  <script>
+    const form = document.getElementById('chat-form');
+    const input = document.getElementById('question');
+    const messages = document.getElementById('messages');
+
+    function addMessage(text, kind) {
+      const item = document.createElement('div');
+      item.className = 'message ' + kind;
+      item.textContent = text;
+      messages.appendChild(item);
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const question = input.value.trim();
+      if (!question) return;
+      addMessage(question, 'user');
+      input.value = '';
+      addMessage("Thanks for trying the prototype. The chat interface is in place; the AI connection is the next development step, so I can't answer questions yet.", 'assistant');
+    });
+
+    document.querySelectorAll('.suggestion').forEach((button) => {
+      button.addEventListener('click', () => {
+        input.value = button.textContent;
+        input.focus();
+      });
+    });
+  </script>
+</body>
+</html>
