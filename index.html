@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f7f5">
-  <meta name="description" content="Meet Oliver Foglar AI — a transparent AI representation of Oliver.">
+  <meta name="description" content="Meet Oliver Foglar AI — a transparent, curated AI representation of Oliver.">
   <title>Oliver Foglar AI</title>
   <style>
     :root {
       color-scheme: light;
       --bg: #f7f7f5;
-      --surface: rgba(255,255,255,.82);
+      --surface: rgba(255,255,255,.86);
       --ink: #171717;
       --muted: #777873;
       --line: #e8e8e3;
@@ -32,27 +32,32 @@
     }
     .brand { font-size: 14px; font-weight: 650; letter-spacing: -.025em; }
     .status { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 12px; }
-    .dot { width: 7px; height: 7px; border-radius: 50%; background: #b6b6ae; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: #68a77b; box-shadow: 0 0 0 3px rgba(104,167,123,.12); }
     main {
       width: min(760px, calc(100% - 36px)); margin: 0 auto; flex: 1;
-      display: flex; flex-direction: column; justify-content: center; padding: 68px 0 54px;
+      display: flex; flex-direction: column; justify-content: center; padding: 58px 0 46px;
     }
-    .intro { text-align: center; margin-bottom: 34px; }
+    .intro { text-align: center; margin-bottom: 30px; }
     .eyebrow { color: var(--muted); text-transform: uppercase; letter-spacing: .16em; font-size: 10px; font-weight: 650; }
     h1 { font-size: clamp(38px, 7vw, 62px); letter-spacing: -.065em; line-height: 1.02; margin: 17px 0 14px; font-weight: 620; }
-    .subtitle { color: var(--muted); font-size: 15px; line-height: 1.6; max-width: 440px; margin: 0 auto; }
+    .subtitle { color: var(--muted); font-size: 15px; line-height: 1.6; max-width: 460px; margin: 0 auto; }
     .chat {
       background: var(--surface); border: 1px solid rgba(226,226,220,.9); border-radius: 24px;
       box-shadow: var(--shadow); overflow: hidden; backdrop-filter: blur(18px);
     }
     .chat-top { padding: 17px 20px; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 11px; }
-    .avatar { width: 34px; height: 34px; border-radius: 50%; background: #20211f; color: white; display: grid; place-items: center; font-size: 12px; font-weight: 600; }
+    .avatar { width: 36px; height: 36px; border-radius: 50%; background: #20211f; color: white; display: grid; place-items: center; font-size: 12px; font-weight: 600; letter-spacing: -.03em; }
     .chat-name { font-size: 13px; font-weight: 650; }
     .chat-caption { color: var(--muted); font-size: 11px; margin-top: 3px; }
-    .messages { min-height: 205px; max-height: 390px; overflow-y: auto; padding: 24px 20px; display: flex; flex-direction: column; gap: 15px; }
-    .message { max-width: 82%; padding: 13px 15px; border-radius: 17px; font-size: 13px; line-height: 1.6; white-space: pre-wrap; }
+    .messages { min-height: 220px; max-height: 410px; overflow-y: auto; padding: 24px 20px; display: flex; flex-direction: column; gap: 15px; scroll-behavior: smooth; }
+    .message { max-width: 84%; padding: 13px 15px; border-radius: 17px; font-size: 13px; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; }
     .assistant { align-self: flex-start; background: var(--soft); border-bottom-left-radius: 5px; }
     .user { align-self: flex-end; background: #20211f; color: white; border-bottom-right-radius: 5px; }
+    .typing { display: inline-flex; align-items: center; gap: 4px; min-width: 48px; }
+    .typing span { width: 5px; height: 5px; border-radius: 50%; background: #85867f; animation: pulse 1s infinite ease-in-out; }
+    .typing span:nth-child(2) { animation-delay: .15s; }
+    .typing span:nth-child(3) { animation-delay: .3s; }
+    @keyframes pulse { 0%, 60%, 100% { opacity: .35; transform: translateY(0); } 30% { opacity: 1; transform: translateY(-3px); } }
     .composer { padding: 14px; border-top: 1px solid var(--line); }
     form { display: flex; gap: 10px; align-items: center; }
     input {
@@ -60,29 +65,36 @@
       padding: 15px 16px; font: inherit; font-size: 13px; color: var(--ink);
     }
     input::placeholder { color: #999a93; }
-    button {
+    .send {
       width: 46px; height: 46px; flex: 0 0 46px; border: 0; border-radius: 14px;
       background: var(--accent); color: white; cursor: pointer; font-size: 19px;
       transition: transform .15s ease, opacity .15s ease;
     }
     button:hover { transform: translateY(-1px); }
     button:focus-visible, input:focus-visible { outline: 2px solid #8a8b82; outline-offset: 3px; }
-    .suggestions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 19px; }
+    button:disabled, input:disabled { opacity: .55; cursor: wait; }
+    .suggestion-heading { text-align: center; color: var(--muted); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; margin: 20px 0 10px; }
+    .suggestions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
     .suggestion {
       width: auto; height: auto; flex: initial; background: transparent; color: #666760;
       border: 1px solid var(--line); border-radius: 999px; padding: 9px 13px; font-size: 11px;
+      cursor: pointer; transition: background .15s ease, border-color .15s ease;
     }
-    .suggestion:hover { background: white; transform: none; }
-    .notice { text-align: center; color: #92938c; font-size: 10px; line-height: 1.6; margin: 19px auto 0; max-width: 520px; }
+    .suggestion:hover { background: white; border-color: #d4d4cd; transform: none; }
+    .notice { text-align: center; color: #92938c; font-size: 10px; line-height: 1.6; margin: 19px auto 0; max-width: 540px; }
     footer { padding: 22px 24px 28px; text-align: center; color: #999a93; font-size: 10px; }
     @media (max-width: 540px) {
       header { height: 68px; width: calc(100% - 36px); }
-      main { padding: 54px 0 36px; }
-      .intro { margin-bottom: 26px; }
-      .messages { min-height: 190px; padding: 19px 15px; }
-      .message { max-width: 91%; }
+      main { padding: 48px 0 32px; }
+      .intro { margin-bottom: 24px; }
+      .messages { min-height: 200px; padding: 19px 15px; }
+      .message { max-width: 93%; }
       .chat { border-radius: 20px; }
       .suggestions { gap: 7px; }
+      .suggestion { font-size: 10px; padding: 8px 11px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
     }
   </style>
 </head>
@@ -90,14 +102,14 @@
   <div class="shell">
     <header>
       <div class="brand">OLIVER FOGLAR</div>
-      <div class="status"><span class="dot"></span> AI prototype</div>
+      <div class="status"><span class="dot"></span> Curated AI prototype</div>
     </header>
 
     <main>
       <section class="intro">
         <div class="eyebrow">A personal AI experiment</div>
         <h1>Meet Oliver,<br>in a new way.</h1>
-        <p class="subtitle">An AI representation built around Oliver's background, interests and perspective. Ask a question to explore the prototype.</p>
+        <p class="subtitle">Explore Oliver's background, interests and projects through a conversational digital profile.</p>
       </section>
 
       <section class="chat" aria-label="Oliver Foglar AI chat">
@@ -105,68 +117,184 @@
           <div class="avatar" aria-hidden="true">OF</div>
           <div>
             <div class="chat-name">Oliver Foglar AI</div>
-            <div class="chat-caption">Transparent AI representation · Prototype</div>
+            <div class="chat-caption">Personal digital representation · Prototype</div>
           </div>
         </div>
-        <div class="messages" id="messages" aria-live="polite">
-          <div class="message assistant">Hi! I'm an AI representation of Oliver. Ask me about his background and interests. I'll distinguish confirmed facts from interpretations and tell you when I don't know something.</div>
+        <div class="messages" id="messages" aria-live="polite" aria-label="Conversation">
+          <div class="message assistant">Hi! I'm Oliver Foglar AI. I can answer a curated set of questions about Oliver using information he has provided. Choose a suggested question or type something below.</div>
         </div>
         <div class="composer">
           <form id="chat-form">
-            <input id="question" type="text" placeholder="Ask me something…" autocomplete="off" aria-label="Your message">
-            <button type="submit" aria-label="Send message">↑</button>
+            <input id="question" type="text" placeholder="Ask me something…" autocomplete="off" aria-label="Your message" maxlength="240">
+            <button class="send" type="submit" aria-label="Send message">↑</button>
           </form>
         </div>
       </section>
 
-      <div class="suggestions" aria-label="Example questions">
-        <button class="suggestion" type="button">Tell me about yourself</button>
-        <button class="suggestion" type="button">What are your interests?</button>
-        <button class="suggestion" type="button">What are you working on?</button>
+      <div class="suggestion-heading">Explore a topic</div>
+      <div class="suggestions" id="suggestions" aria-label="Available questions">
+        <button class="suggestion" type="button">Who is Oliver Foglar?</button>
+        <button class="suggestion" type="button">Where was Oliver born?</button>
+        <button class="suggestion" type="button">What is Oliver studying?</button>
+        <button class="suggestion" type="button">What are Oliver's interests?</button>
+        <button class="suggestion" type="button">What languages does Oliver speak?</button>
+        <button class="suggestion" type="button">Where has Oliver travelled?</button>
+        <button class="suggestion" type="button">What is Oliver working on?</button>
+        <button class="suggestion" type="button">Why create this AI project?</button>
+        <button class="suggestion" type="button">What is Oliver Foglar AI?</button>
+        <button class="suggestion" type="button">What can I ask this AI?</button>
       </div>
-      <p class="notice">This is an experimental AI project, not Oliver himself. Responses will be generated by AI and should not be treated as direct statements from Oliver.</p>
+      <p class="notice">This is a curated AI representation, not Oliver himself. It uses a limited set of prepared responses rather than generating new answers. Information not included in the profile will be acknowledged as unknown.</p>
     </main>
     <footer>Built as an independent personal project · Oliver Foglar AI</footer>
   </div>
 
   <script>
-    const API_URL = "https://delicate-queen-9d2f.ocfoglar.workers.dev/api/chat";
-    const form = document.getElementById('chat-form');
-    const input = document.getElementById('question');
-    const messages = document.getElementById('messages');
-    const history = [];
+    // This prototype uses only approved, predefined answers. No AI API is called.
+    const qa = [
+      {
+        question: "Who is Oliver Foglar?",
+        aliases: ["who is oliver", "tell me about yourself", "tell me about oliver", "about oliver", "who are you"],
+        answer: "Oliver Foglar is an economics student at the University of St. Gallen (HSG). He was born in Berkeley, California, and has interests in economics, finance and technology. This profile only includes information Oliver has provided for the project."
+      },
+      {
+        question: "Where was Oliver born?",
+        aliases: ["where was oliver born", "where are you from", "where were you born", "birthplace", "berkeley"],
+        answer: "Oliver was born in Berkeley, California, in the United States."
+      },
+      {
+        question: "What is Oliver studying?",
+        aliases: ["what is oliver studying", "what do you study", "what did you study", "university", "hsg", "degree", "education"],
+        answer: "Oliver is pursuing a bachelor's degree in Economics at the University of St. Gallen (HSG), in Switzerland."
+      },
+      {
+        question: "What are Oliver's interests?",
+        aliases: ["what are oliver's interests", "what are your interests", "hobbies", "interested in", "interests", "what do you like"],
+        answer: "Oliver has shared an interest in economics, finance, technology and experimenting with personal AI. This is a summary of the topics he has identified, not a complete list of his interests."
+      },
+      {
+        question: "What languages does Oliver speak?",
+        aliases: ["what languages", "which languages", "do you speak", "language skills", "english", "german", "spanish"],
+        answer: "Oliver has described his English and German as C2 level, and his Spanish as approximately B1."
+      },
+      {
+        question: "Where has Oliver travelled?",
+        aliases: ["where has oliver travelled", "where have you travelled", "travel", "countries", "colombia", "spain"],
+        answer: "Oliver has mentioned travelling to Colombia and Spain. These are the destinations currently included in this profile."
+      },
+      {
+        question: "What is Oliver working on?",
+        aliases: ["what is oliver working on", "what are you working on", "current project", "projects", "building", "website"],
+        answer: "Oliver is experimenting with this website as a personal AI representation. The idea is to let visitors explore a person's background and interests through a conversational digital profile."
+      },
+      {
+        question: "Why create this AI project?",
+        aliases: ["why create this ai project", "why did you create", "why are you building", "purpose of this project", "motivation", "why ai"],
+        answer: "Oliver has described this as an experiment with personal AI. The project explores how a digital profile can make someone's background and interests more interactive. No further personal motivation has been provided."
+      },
+      {
+        question: "What is Oliver Foglar AI?",
+        aliases: ["what is oliver foglar ai", "what is this", "how does this work", "is this real ai", "is this an ai", "about this project"],
+        answer: "Oliver Foglar AI is an experimental digital representation of Oliver. This prototype uses a fixed set of prepared questions and answers rather than a generative AI model. That keeps the responses consistent and prevents the system from inventing new biographical details."
+      },
+      {
+        question: "What can I ask this AI?",
+        aliases: ["what can i ask", "what questions can i ask", "what do you know", "what can you tell me", "help", "capabilities"],
+        answer: "You can ask about Oliver's background, birthplace, education, interests, languages, travel and this personal AI project. The prototype only answers topics covered by its prepared responses. If a question falls outside those topics, it will let you know."
+      }
+    ];
+
+    const form = document.getElementById("chat-form");
+    const input = document.getElementById("question");
+    const messages = document.getElementById("messages");
+    const sendButton = form.querySelector("button[type=submit]");
+    const fallback = "I'm not quite sure how to answer that. This prototype has a limited set of prepared answers. Try one of the suggested questions below.";
+
     function addMessage(text, kind) {
-      const item = document.createElement('div');
-      item.className = 'message ' + kind;
+      const item = document.createElement("div");
+      item.className = "message " + kind;
       item.textContent = text;
       messages.appendChild(item);
       messages.scrollTop = messages.scrollHeight;
       return item;
     }
-    async function sendMessage(text) {
-      const question = text.trim();
-      if (!question) return;
-      addMessage(question, 'user');
-      history.push({ role: 'user', content: question });
-      input.value = ''; input.disabled = true;
-      const sendButton = form.querySelector('button[type=submit]');
-      sendButton.disabled = true;
-      const pending = addMessage('Thinking…', 'assistant');
-      try {
-        const response = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: history.slice(-12) }) });
-        const data = await response.json();
-        if (!response.ok) throw new Error(data.error || 'The AI service could not respond.');
-        pending.textContent = data.answer;
-        history.push({ role: 'assistant', content: data.answer });
-      } catch (error) {
-        pending.textContent = error.message.includes('YOUR-WORKER-NAME') ? 'The Cloudflare Worker URL still needs to be added.' : (error.message || 'Something went wrong. Please try again.');
-        history.pop();
-      } finally {
-        input.disabled = false; sendButton.disabled = false; input.focus(); messages.scrollTop = messages.scrollHeight;
-      }
+
+    function normalise(text) {
+      return text.toLowerCase().replace(/[’']/g, "").replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
     }
-    form.addEventListener('submit', (event) => { event.preventDefault(); sendMessage(input.value); });
-    document.querySelectorAll('.suggestion').forEach((button) => { button.addEventListener('click', () => sendMessage(button.textContent)); });
+
+    function findAnswer(question) {
+      const cleaned = normalise(question);
+      if (!cleaned) return null;
+
+      // Match a full question or one of its explicitly approved phrases.
+      for (const item of qa) {
+        const phrases = [item.question, ...item.aliases].map(normalise);
+        if (phrases.some(phrase => phrase === cleaned || (phrase.length >= 9 && cleaned.includes(phrase)))) {
+          return item.answer;
+        }
+      }
+
+      // Permit a close keyword-style match only when at least two meaningful words match.
+      const words = cleaned.split(" ").filter(word => word.length > 3);
+      let best = null;
+      let bestScore = 0;
+      for (const item of qa) {
+        const searchable = normalise(item.question + " " + item.aliases.join(" "));
+        const score = words.filter(word => searchable.includes(word)).length;
+        if (score > bestScore) { best = item; bestScore = score; }
+      }
+      return bestScore >= 2 ? best.answer : null;
+    }
+
+    function showTyping() {
+      const item = document.createElement("div");
+      item.className = "message assistant";
+      item.innerHTML = '<span class="typing" aria-label="Preparing response"><span></span><span></span><span></span></span>';
+      messages.appendChild(item);
+      messages.scrollTop = messages.scrollHeight;
+      return item;
+    }
+
+    function typeAnswer(element, answer) {
+      let index = 0;
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const step = () => {
+        index = Math.min(index + (reducedMotion ? answer.length : 3), answer.length);
+        element.textContent = answer.slice(0, index);
+        messages.scrollTop = messages.scrollHeight;
+        if (index < answer.length) {
+          window.setTimeout(step, 14);
+        } else {
+          input.disabled = false;
+          sendButton.disabled = false;
+          input.focus();
+        }
+      };
+      step();
+    }
+
+    function sendMessage(text) {
+      const question = text.trim();
+      if (!question || input.disabled) return;
+      addMessage(question, "user");
+      input.value = "";
+      input.disabled = true;
+      sendButton.disabled = true;
+
+      const answer = findAnswer(question) || fallback;
+      const pending = showTyping();
+      window.setTimeout(() => typeAnswer(pending, answer), 450);
+    }
+
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      sendMessage(input.value);
+    });
+
+    document.querySelectorAll(".suggestion").forEach(button => {
+      button.addEventListener("click", () => sendMessage(button.textContent));
+    });
   </script>
 </body>
 </html>
