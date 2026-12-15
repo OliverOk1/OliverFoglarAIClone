@@ -120,7 +120,7 @@
           </div>
         </div>
         <div class="messages" id="messages" aria-live="polite" aria-label="Conversation">
-          <div class="message assistant">Hi! I'm Oliver Foglar Clone. I can answer a curated set of questions about Oliver using information he has provided. Choose a suggested question or type something below.</div>
+          <div class="message assistant">Hi! I'm Oliver Foglar's Clone. I can answer a curated set of questions about Oliver using information he has provided. Choose a suggested question or type something below.</div>
         </div>
         <div class="composer">
           <form id="chat-form">
@@ -137,6 +137,7 @@
         <button class="suggestion" type="button">What is Oliver studying?</button>
         <button class="suggestion" type="button">What are Oliver's interests?</button>
         <button class="suggestion" type="button">What languages does Oliver speak?</button>
+        <button class="suggestion" type="button">What quantitative skills does Oliver have?</button>
         <button class="suggestion" type="button">What is Oliver working on?</button>
         <button class="suggestion" type="button">Why create this AI project?</button>
         <button class="suggestion" type="button">What is Oliver Foglar Clone?</button>
@@ -176,6 +177,11 @@
         answer: "Oliver speaks English and German fluently, and his Spanish is at B1 level."
       },
       {
+        question: "What quantitative skills does Oliver have?",
+        aliases: ["what quantitative skills", "does oliver know statistics", "does he know statistics", "is oliver good with numbers", "what analytical skills", "quantitative background", "statistics knowledge", "econometrics", "financial mathematics"],
+        answer: "Oliver has a Bachelor's degree in Economics from the University of St. Gallen and has passed CFA Level I. These qualifications provide a foundation in quantitative and analytical methods, including statistical concepts, probability, econometrics, financial mathematics and quantitative financial analysis. His background suggests familiarity with interpreting data, analysing economic and financial information, and applying quantitative reasoning to problems. This is an academic and examination-based foundation, not a claim of advanced statistical programming or professional quantitative research experience."
+      },
+      {
         question: "What is Oliver working on?",
         aliases: ["what is oliver working on", "what are you working on", "current project", "projects", "building", "website"],
         answer: "Oliver is experimenting with this website as a personal AI representation. The idea is to let visitors explore a person's background and interests through a conversational digital profile."
@@ -193,7 +199,7 @@
       {
         question: "What can I ask this AI?",
         aliases: ["what can i ask", "what questions can i ask", "what do you know", "what can you tell me", "help", "capabilities"],
-        answer: "You can ask about Oliver's background, birthplace, education, interests, languages and this project. The prototype only answers topics covered by its prepared responses. If a question falls outside those topics, it will let you know."
+        answer: "You can ask about Oliver's background, birthplace, education, interests, languages, quantitative skills and this project. The prototype only answers topics covered by its prepared responses. If a question falls outside those topics, it will let you know."
       }
     ];
 
