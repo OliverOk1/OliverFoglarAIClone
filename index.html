@@ -226,6 +226,19 @@
       const cleaned = normalise(question);
       if (!cleaned) return null;
 
+      // Handle common conversational openers and personal questions directly.
+      if (/^(hello|hi|hey|heya|hiya)( there)?$/.test(cleaned) ||
+          /^(good morning|good afternoon|good evening)$/.test(cleaned) ||
+          /^(hello|hi|hey) (there|oliver)$/.test(cleaned)) {
+        return "Hello!";
+      }
+      if (/^(how are you|how are you doing|how have you been)( today)?$/.test(cleaned)) {
+        return "I am doing well thanks.";
+      }
+      if (/^(are you gay|is oliver gay|is he gay|what is olivers sexual orientation)$/.test(cleaned)) {
+        return "Oliver identifies as straight.";
+      }
+
       // Match a full question or one of its explicitly approved phrases.
       for (const item of qa) {
         const phrases = [item.question, ...item.aliases].map(normalise);
